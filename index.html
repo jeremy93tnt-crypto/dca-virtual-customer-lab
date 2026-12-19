@@ -505,7 +505,7 @@ svg text{fill:var(--muted);font-size:12px}
       <button class="ntab" role="tab" aria-selected="false" data-v="llm">AI 實測</button>
       <button class="ntab" role="tab" aria-selected="false" data-v="cust">60 天記憶</button>
       <button class="ntab" role="tab" aria-selected="false" data-v="app">永豐 App 原型</button>
-      <button class="ntab" role="tab" aria-selected="false" data-v="draw">5,000 人抽樣庫</button>
+      <button class="ntab" role="tab" aria-selected="false" data-v="draw">母體抽樣 5,000 人</button>
     </nav>
   </div>
 </header>
@@ -517,8 +517,8 @@ svg text{fill:var(--muted);font-size:12px}
     <div class="home-head">
       <div>
         <h2>定期定額行為模擬與助推測試平台</h2>
-        <p class="full-only">本平台用於在推播與 AI 投資助理上線前進行離線壓測：後台以公開統計合成之 5,000 位台灣定期定額虛擬客戶，在真實台股下跌走勢中檢驗三種提醒方案（<b>A 理性回本提醒</b>、<b>B 相似客群續扣比例</b>、<b>C 同意後改扣低波動商品</b>）並標示模型不可信邊界；前台則呈現對應之永豐銀行 App 實機流程。</p>
-        <p class="brief-only" style="color:var(--text);font-weight:500">後台以 5,000 人測試 <b>A 理性提醒 ／ B 相似客群續扣 ／ C 低波動改扣</b> 與真實 LLM 決策，確認邊界後落地前台永豐 App。</p>
+        <p class="full-only">本平台用於在推播與 AI 投資助理上線前進行離線壓測：後台以公開統計合成之 5,000 位台灣定期定額虛擬客戶，在真實台股下跌走勢中檢驗三種提醒方案（<b>A 回本提醒</b>、<b>B 相似客群</b>、<b>C 改扣選項</b>）並標示模型不可信邊界；前台則呈現對應之永豐銀行 App 實機流程。</p>
+        <p class="brief-only" style="color:var(--text);font-weight:500">後台以 5,000 人測試 <b>A 回本提醒 ／ B 相似客群 ／ C 改扣選項</b> 與真實 LLM 決策，確認邊界後落地前台永豐 App。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn" data-goto="bank">開啟 5,000 人壓測</button>
           <button class="btn2" data-goto="llm">檢視真實 LLM 實測</button>
@@ -536,7 +536,7 @@ svg text{fill:var(--muted);font-size:12px}
         </tr>
         <tr>
           <td>驗證機制</td>
-          <td><b>安慰劑對照＋記憶消融＋LLM 實測</b><span class="full-only">放入不給財務條件的無偏好對照組、單日抽離記憶重算（以上為規則模型示範），並附真實 LLM 預錄決策，對照證交所定期定額戶數月減幅。</span><span class="brief-only">含無約束安慰劑紅燈、單日消融與真實 LLM 實證對照。</span></td>
+          <td><b>無偏好對照組＋抽掉記憶重測＋LLM 實測</b><span class="full-only">放入不給財務條件的無偏好對照組、單日抽掉記憶重算（以上為規則模型示範），並附真實 LLM 預錄決策，對照證交所定期定額戶數月減幅。</span><span class="brief-only">含無偏好對照組紅燈、抽掉記憶重測與真實 LLM 實證對照。</span></td>
         </tr>
       </table>
     </div>
@@ -551,7 +551,7 @@ svg text{fill:var(--muted);font-size:12px}
       <tbody>
         <tr data-goto="bank" tabindex="0">
           <td class="dir-name">1. 銀行端壓測</td>
-          <td><span class="full-only">5,000 人 × 5 輪比較不推播與 A／B／C 在 60 交易日停扣率、純資金理性基準線、代表客戶文案反應與無偏好對照組紅燈邊界。</span><span class="brief-only">比較 A／B／C 停扣曲線、文案反應與安慰劑紅燈。</span></td>
+          <td><span class="full-only">5,000 人 × 5 輪比較不推播與 A／B／C 在 60 交易日的停扣排序、純資金理性基準線、代表客戶文案反應與無偏好對照組紅燈邊界。</span><span class="brief-only">比較 A／B／C 停扣排序、文案反應與無偏好對照組紅燈。</span></td>
           <td class="dir-link">進入壓測 ›</td>
         </tr>
         <tr data-goto="llm" tabindex="0">
@@ -561,12 +561,12 @@ svg text{fill:var(--muted);font-size:12px}
         </tr>
         <tr data-goto="cust" tabindex="0">
           <td class="dir-name">3. 60 天記憶追蹤</td>
-          <td><span class="full-only">對照「每日重置無記憶」與「跨日累積記憶」四條色帶，檢視當日引用之歷史事件，並執行單日抽離記憶重算（規則模型示範）。</span><span class="brief-only">對照有無記憶與有無推播四條軌跡，並執行單日記憶消融。</span></td>
+          <td><span class="full-only">對照「每日重置無記憶」與「跨日累積記憶」四條色帶，檢視當日引用之歷史事件，並執行單日抽離記憶重算（規則模型示範）。</span><span class="brief-only">對照有無記憶與有無推播四條軌跡，並執行單日抽掉記憶重測。</span></td>
           <td class="dir-link">進入追蹤 ›</td>
         </tr>
         <tr data-goto="app" tabindex="0">
           <td class="dir-name">4. 永豐銀行 App 原型</td>
-          <td><span class="full-only">實機操作永豐風格介面：波動情緒儀表 → 點總市值觸發 A 提醒與 0050 回本區間圖（示意數字） → 對話內 B 相似客群與 C 低波動改扣。</span><span class="brief-only">操作波動儀表 → A 提醒回本圖 → B／C 對話選項。</span></td>
+          <td><span class="full-only">實機操作永豐風格介面：波動情緒儀表 → 點總市值觸發 A 提醒與 0050 回本區間圖（示意數字） → 對話內 B 相似客群與 C 改扣選項。</span><span class="brief-only">操作波動儀表 → A 提醒回本圖 → B／C 對話選項。</span></td>
           <td class="dir-link">進入原型 ›</td>
         </tr>
       </tbody>
@@ -586,11 +586,11 @@ svg text{fill:var(--muted);font-size:12px}
         </tr>
         <tr>
           <td class="pp-col1">同一套提醒發給所有人，手頭緊的還是停扣</td>
-          <td><span class="full-only">將預備金月數與家庭負擔（低／中／高）帶入模擬並分層對照，比較不同客群對 A、B、C 的反應；AI 實測中的停扣者預備金平均較少，因此建議優先對預備金不足的客戶提供由本人自行開啟的 C 選項（初步觀察，需新樣本驗證）。</span><span class="brief-only">依預備金與家庭負擔分層，區分 A 提醒與 C 低波動改扣。</span></td>
+          <td><span class="full-only">將預備金月數與家庭負擔（低／中／高）帶入模擬並分層對照，比較不同客群對 A、B、C 的反應；AI 實測中的停扣者預備金平均較少，因此建議優先對預備金不足的客戶提供由本人自行開啟的 C 選項（初步觀察，需新樣本驗證）。</span><span class="brief-only">依預備金與家庭負擔分層，區分 A 回本提醒與 C 改扣選項。</span></td>
         </tr>
         <tr>
           <td class="pp-col1">AI 模擬容易照背教科書，難分辨何時失真</td>
-          <td><span class="full-only">加入不給財務條件的「無偏好對照組」量測答覆雷同率（超過 80% 亮紅燈失效），搭配單日記憶抽離與真實 LLM 預錄實測，明確劃定「規則模型只示範流程、絕對停扣率不能當 KPI」。</span><span class="brief-only">無約束對照組 >80% 紅燈抓失真；不當真實 KPI。</span></td>
+          <td><span class="full-only">加入不給財務條件的「無偏好對照組」示範失真警示（選同一動作的比例超過 80% 亮紅燈，規則模型示範；報告另以 LLM 理由文字計算雷同率），搭配單日抽掉記憶重測與真實 LLM 預錄實測，明確劃定「規則模型只示範流程、絕對停扣率不能當 KPI」。</span><span class="brief-only">無偏好對照組 >80% 紅燈示範失真；不當真實 KPI。</span></td>
         </tr>
       </tbody>
     </table>
@@ -816,7 +816,8 @@ svg text{fill:var(--muted);font-size:12px}
 
 <!-- ================= 5. DRAW 5,000 DB ================= -->
 <section class="view" id="v-draw">
-  <h2>5,000 人抽樣庫：檢視最新 31 欄虛擬客戶資料與出處</h2>
+  <h2>母體抽樣 5,000 人：檢視最新 31 欄虛擬客戶資料與出處</h2>
+  <p class="muted small" style="margin:0 0 8px">這 5,000 人是從 23 萬母體隨機抽出，含尚未投資的人，用來檢視資料長相；「銀行端壓測」用的是另外從 36,760 位定期定額戶抽出的 5,000 人。</p>
   <p class="lead full-only">同步最新 31 欄母體（含修正後同住人數、婚姻、家庭型態、扶養未成年人數、配偶就業、家庭負擔、縣市薪資倍數與財產所得）。點擊卡片任一欄位，右側自動捲到對應的官方統計來源與生成方式。</p>
   <p class="lead brief-only">點擊客戶卡任一欄位，右側即標出對應官方統計來源與生成邏輯。</p>
   <div class="drawwrap">
@@ -915,20 +916,20 @@ var BT={"period": "2021-10–2026-10，示意數字", "n_events": 49, "recovered
 
 // ---------------- Competition 8 Requirements Drawer ----------------
 var REQ=[
- {id:'R1',t:'5 類以上台灣客群（5,000 人測試庫）',d:'至少 5 類台灣投資客群，依據年齡、收入、家庭負擔、金融知識、資產、風險承受度與資訊來源設定。',how:'依內政部、主計總處與證交所最新統計生成 230,000 位 × 31 欄母體（含婚姻、育兒、家庭負擔與財產所得），從 36,760 位定期定額戶抽出 5,000 位壓測，另設不給財務條件的無偏好對照組。',where:'銀行端分層表；60 天記憶 6 張人設卡；5,000 人抽樣庫。'},
+ {id:'R1',t:'5 類以上台灣客群（5,000 人測試庫）',d:'至少 5 類台灣投資客群，依據年齡、收入、家庭負擔、金融知識、資產、風險承受度與資訊來源設定。',how:'依內政部、主計總處與證交所最新統計生成 230,000 位 × 31 欄母體（含婚姻、育兒、家庭負擔與財產所得），從 36,760 位定期定額戶抽出 5,000 位壓測，另設不給財務條件的無偏好對照組。',where:'銀行端分層表；60 天記憶 6 張人設卡；母體抽樣 5,000 人。'},
  {id:'R2',t:'4 段不重疊真實台股路徑',d:'涵蓋市場漲跌、波動度、新聞氣氛、個人損益與雙帳戶資金限制。',how:'擷取近 5 年真實台股 0050 四段橫跨 2022–2025 互不重疊的 60 交易日走勢，並遮蔽日期與代碼避免 AI 憑記憶作答。',where:'銀行端情境列；60 天記憶資訊卡；永豐 App 首頁情緒儀表。'},
  {id:'R3',t:'決策理由＋因素權重＋JSON',d:'依當日資訊、個人條件與既有持倉做決定，輸出理由、把握度與權重。',how:'事件觸發日輸出動作（續扣／減額／改扣低波動／停扣）、自然語氣想法、把握度、加總 100% 的 4 項因素占比與結構化 JSON。',where:'銀行端四種文案對照；60 天記憶決策卡。'},
  {id:'R4',t:'跨日記憶與單日抽離驗證',d:'T 日到 T+1 保留持倉、損益與經驗，說明保存、摘要、檢索與防算錯機制。',how:'帳戶淨值與損益一律由後台程式算好帶入（禁止 AI 心算）；重大事件保留、每 10 天壓縮摘要；提供有無記憶對照與單日抽掉記憶重測。',where:'60 天記憶切換鈕、黃底今日引用與四條色帶。'},
  {id:'R5',t:'行為偏誤重現與 5 輪穩定度',d:'檢驗行為偏誤在相同條件下是否穩定出現。',how:'每個方案 5,000 人重跑 5 輪，並與同樣 5,000 人跑出的「無恐慌純資金理性基準線」做對照。',where:'銀行端折線圖與可信度紅綠燈。'},
  {id:'R6',t:'家庭負擔與預備金分群影響',d:'以分層分析檢查哪些條件最左右停扣與改扣。',how:'支援依客群、家庭負擔（低／中／高）、預備金月數、所得五等分位、年齡與性別切分比較。',where:'銀行端分層表。'},
- {id:'R7',t:'答覆雷同率與不可採信紅線',d:'誠實界定銀行導入模擬的適用邊界。',how:'動態計算「無偏好對照組」與「雙帳戶約束組」的答覆雷同率（超過 80% 亮紅燈），並明寫絕對停扣率不能直接當商業 KPI。',where:'銀行端安慰劑對照與可信度紅綠燈。'},
+ {id:'R7',t:'答覆雷同率與不可採信紅線',d:'誠實界定銀行導入模擬的適用邊界。',how:'動態計算「無偏好對照組」與「雙帳戶約束組」選同一動作的比例（超過 80% 亮紅燈，規則模型示範；報告另以 LLM 理由文字計算雷同率），並明寫絕對停扣率不能直接當商業 KPI。',where:'銀行端無偏好對照組與可信度紅綠燈。'},
  {id:'R8',t:'零個資風險與合規 App 原型',d:'不碰真人個資完成測試，並對接銀行數位理財畫面。',how:'全數採公開統計合成樣本；永豐 App 原型保留對等停扣與減額選項、排除 0050 進入低波動改扣清單，0050 回本數字為示意，上線前以行內回測重算。',where:'全站與「永豐 App 原型」頁籤。'}
 ];
 $('reqBtn').onclick=function(){
  var painPoints=[
   {p:'痛點 1｜大跌時拿真人試文案，個資與客訴風險太高',s:'以內政部、主計總處與證交所公開統計合成 23 萬 × 31 欄母體（抽 5,000 人壓測），全程零真人個資，先在 4 段真實台股 0050 下跌路徑重跑 5 輪，先找出效果較弱的話術。'},
   {p:'痛點 2｜同一套提醒發給所有人，手頭緊的還是停扣',s:'將生活預備金月數與家庭負擔（低／中／高）帶入模擬分層，比較不同客群對 A、B、C 的反應；初步觀察支持優先對預備金不足的客戶提供由本人自行開啟的 C 選項，仍需新樣本驗證。'},
-  {p:'痛點 3｜AI 模擬易照背教科書，難分辨何時失真',s:'納入無財務約束之「無偏好對照組」量測答覆雷同率（超過 80% 紅燈失效），搭配單日抽離記憶消融與真實 LLM 預錄實測，明確劃定「規則模型只示範流程、絕對停扣率不當 KPI」。'}
+  {p:'痛點 3｜AI 模擬易照背教科書，難分辨何時失真',s:'納入不給財務條件的「無偏好對照組」示範失真警示（選同一動作的比例超過 80% 亮紅燈，規則模型示範；報告另以 LLM 理由文字計算雷同率），搭配單日抽掉記憶重測與真實 LLM 預錄實測，明確劃定「規則模型只示範流程、絕對停扣率不當 KPI」。'}
  ];
  var html='<p style="margin-top:0">針對永豐銀行定期定額留客與 AI 導入的三項實務痛點，本平台對應之解法與 8 項技術驗證：</p>'
   + painPoints.map(function(x){
@@ -1015,13 +1016,13 @@ var NU=[
  {id:'none',name:'不推播（對照組）',col:'#64748B',short:'不推播',
   desc:'對照組：不發主動提醒，也不給對話引導',
   txt:function(){return ''}},
- {id:'A',name:'方案 A：理性回本＋攤平提醒',col:'#1D4ED8',short:'A 理性回本提醒',
+ {id:'A',name:'方案 A：回本提醒',col:'#1D4ED8',short:'A 回本提醒',
   desc:'第一階段直接提醒｜0050 回本統計（示意）＋釐清停扣不等於賣出',
   txt:function(a,dd){return '【市場波動提醒】大盤已累計回檔 '+Math.abs(dd*100).toFixed(1)+'%。回看 0050 歷史資料（'+BT.period+'，'+BT.n_events+' 次回檔 ≥8%），持續扣款約 '+BT.recovered_12m_pct+'% 在 12 個月內回到正報酬，中位約 '+BT.median_months+' 個月回本（不保證未來）。停扣只會停掉後面新扣款，不會賣掉原本的持股。'}},
- {id:'B',name:'方案 B：相似客群續扣比例',col:'#D97706',short:'B 相似客群續扣',
+ {id:'B',name:'方案 B：相似客群',col:'#D97706',short:'B 相似客群',
   desc:'第二階段對話參考｜揭露相似風險客群持續扣款比例',
   txt:function(a){return '【AI 投資助理｜相似客群參考】上一次大盤單日重挫的那個月，和您一樣定期定額大盤型 ETF 的扣款戶數不減反增，增加約 2.8%（證交所定期定額統計，113 年 7→8 月，僅供參考）。'}},
- {id:'C',name:'方案 C：同意後改扣低波動商品',col:'#0F766E',short:'C 低波動改扣',
+ {id:'C',name:'方案 C：改扣選項',col:'#0F766E',short:'C 改扣選項',
   desc:'第二階段對話選項（預設關閉、客戶自行開啟）｜新扣款改買債券或貨幣基金',
   txt:function(a){return '【AI 投資助理｜低波動選項】您目前預備金約 '+a.safeM.toFixed(1)+' 個月'+(a.burden==='高'?'（家庭負擔較重）':'')+'。如果股市波動讓您不安心，不必直接停扣離場，可自行開啟替代比較，考慮把後續新扣款先改買波動較低的債券 ETF 或貨幣市場基金，讓資金留在帳戶裡。'}}
 ];
@@ -1041,7 +1042,7 @@ function makeAgent(get,idx){
 var BAG=DD.rows.map(function(r,i){var a=makeAgent(function(k){return r[DI[k]]},i);a.row=r;return a});
 var NB=BAG.length;
 
-var SEGCOL={'穩健存股上班族':'#1D4ED8','波動敏感保守族':'#6D28D9','積極成長年輕小資族':'#0F766E','社群資訊依賴型新手':'#B45309','紀律型中階投資人':'#BE123C','學生小資投資族':'#0369A1','尚未投資':'#64748B','無約束對照組':'#BE123C'};
+var SEGCOL={'穩健存股上班族':'#1D4ED8','波動敏感保守族':'#6D28D9','積極成長年輕小資族':'#0F766E','社群資訊依賴型新手':'#B45309','紀律型中階投資人':'#BE123C','學生小資投資族':'#0369A1','尚未投資':'#64748B','無偏好對照組':'#BE123C'};
 var PERSONA_LIST=REPS.map(function(r,idx){
  var job=r['就業狀態']==='就業'?(r['行業']||'受僱'):r['就業狀態'];
  var fam=r['婚姻狀況']+'・'+r['家庭型態']+(r['扶養未成年人數']>0?'（育'+r['扶養未成年人數']+'子）':'');
@@ -1071,11 +1072,11 @@ var PERSONA_LIST=REPS.map(function(r,idx){
 PERSONA_LIST.push({
  i:999999,
  fear:0.15,know:0.30,herd:0.10,safeM:99,safeR:2.5,burden:'未設定',bias:-0.30,placebo:true,
- seg:'無約束對照組',col:'#BE123C',
+ seg:'無偏好對照組',col:'#BE123C',
  p:{
   id:'PLACEBO-01',
   name:'無偏好對照組（不給財務條件）',
-  shortName:'無偏好（無約束）',
+  shortName:'無偏好對照組',
   avText:'對照',
   age:30,
   job:'無偏好角色｜刻意不提供預備金、家庭負擔與投資偏好',
@@ -1572,7 +1573,7 @@ function renderBank(s,list,res,benchCurve,consensus){
  } else {
   $('headline').innerHTML='在「'+s.name+'」下，各方案與不推播的差距在隨機波動範圍內，排序沒有意義。';
  }
- $('subline').textContent='規則模型只用來比較方案的相對好壞，停扣率請以「AI 實測」為準。建議前台分兩步走：先用 A 提醒讓客戶看懂歷史回本與停扣規則，進對話後再視個人壓力提供 B（相似客群參考）與 C（自行開啟之低波動改扣）。';
+ $('subline').textContent='規則模型只用來比較方案的相對好壞，停扣率請以「AI 實測」為準。建議前台分兩步走：先用 A 提醒讓客戶看懂歷史回本與停扣規則，進對話後再視個人壓力提供 B（相似客群）與 C（改扣選項，由客戶自行開啟）。';
 
  $('kpis').innerHTML='<div class="kpi"><div class="l"><span class="dot" style="background:#64748B"></span>不推播（對照組）</div><div class="v">基準</div><div class="d muted">比較的起點</div></div>'
   + cands.map(function(n){
@@ -1621,7 +1622,7 @@ function renderBank(s,list,res,benchCurve,consensus){
   var t={g:'5 輪重跑方向全部一致；方案效果來自模型設定，只代表重跑結果穩定，不能證明真實有效',y:'至少 4 輪方向一致，建議針對高壓力客群分開處理',r:'和對照組差距在隨機誤差內，不宜單獨宣稱有效'}[R.lamp];
   return '<div class="light"><span class="lamp '+R.lamp+'"></span><div><b>「'+n.short+'」5 輪中有 '+R.lessRuns+' 輪比不推播少停扣</b><div class="muted small">'+t+'</div><div class="runs">'+R.rkRuns.map(function(x,k){return '<span>第'+(k+1)+'輪 第 '+x+' 名</span>'}).join('')+'</div></div></div>';
  }).join('');
- L+='<div class="light"><span class="lamp '+(consensus.constrainedPct<80?'g':'r')+'"></span><div><b>雙帳戶約束答覆雷同率 '+consensus.constrainedPct+'%（'+(consensus.constrainedPct<80?'低於':'超過')+' 80% 門檻） vs. 無約束對照組 '+consensus.placeboPct+'%（'+(consensus.placeboPct>80?'超過':'未超過')+' 80%）</b><div class="muted small">於本情境第 '+s.peakDay+' 天試算：'+(consensus.constrainedPct<80?'帶入預備金與家庭負擔後，不同客群反應有差別。':'跌幅太大，多數虛擬客戶都選同一個動作，本情境分不出客群差異，依本研究標準不宜採信。')+'無偏好對照組的固定反應是程式設定，用來示範警示機制，不是 LLM 實測。這裡算的是選同一動作的人數占比，和報告比對理由文字的雷同率不同。</div></div></div>';
+ L+='<div class="light"><span class="lamp '+(consensus.constrainedPct<80?'g':'r')+'"></span><div><b>雙帳戶約束答覆雷同率 '+consensus.constrainedPct+'%（'+(consensus.constrainedPct<80?'低於':'超過')+' 80% 門檻） vs. 無偏好對照組 '+consensus.placeboPct+'%（'+(consensus.placeboPct>80?'超過':'未超過')+' 80%）</b><div class="muted small">於本情境第 '+s.peakDay+' 天試算：'+(consensus.constrainedPct<80?'帶入預備金與家庭負擔後，不同客群反應有差別。':'跌幅太大，多數虛擬客戶都選同一個動作，本情境分不出客群差異，依本研究標準不宜採信。')+'無偏好對照組的固定反應是程式設定，用來示範警示機制，不是 LLM 實測。這裡算的是選同一動作的人數占比，和報告比對理由文字的雷同率不同。</div></div></div>';
  L+='<div class="light"><span class="lamp r"></span><div><b>不可將規則模型的停扣率直接當成上線後的商業 KPI</b><div class="muted small">本 5,000 人壓測是尚未校準的規則模型，A／B／C 的先後也受參數設定影響；正式上線前仍須比對歷史買回資料並做小流量灰度測試。</div></div></div>';
  $('lights').innerHTML=L;
 }
@@ -1638,7 +1639,7 @@ function drawPersonas(){
   return '<button type="button" class="pc'+(i===cP?' on':'')+'" data-i="'+i+'">'
    +'<div class="pc-top"><div class="av" style="background:'+a.col+'">'+esc(p.avText)+'</div><b>'+esc(p.shortName)+'</b></div>'
    +'<small>'+esc(a.seg)+'</small>'
-   +'<small>'+(a.placebo?'無財務約束對照':'預備金 '+p.safeM+' 月｜負擔'+p.burden)+'</small>'
+   +'<small>'+(a.placebo?'不給財務條件':'預備金 '+p.safeM+' 月｜負擔'+p.burden)+'</small>'
   +'</button>';
  }).join('');
  [].forEach.call($('pPick').children,function(b){b.onclick=function(){cP=+b.dataset.i;cInitJump=true;showPerturb=false;stop();renderCust()}});
@@ -1725,7 +1726,7 @@ function drawDay(){
  var pushHtml='';
  if(x.push)pushHtml='<div class="tele-box" style="border-color:var(--brand-line);background:var(--brand-tint)"><div class="tele-h" style="color:var(--brand)">當日收到｜'+esc(NU[cN].short)+'</div><div style="font-size:13px;color:var(--text)">'+esc(x.push)+'</div></div>';
  $('teleCard').innerHTML=
-  '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:14.5px">'+esc(p.name)+'</b><span class="burden b'+(a.placebo?'中':esc(p.burden))+'">'+(a.placebo?'無約束':'負擔'+esc(p.burden))+'</span></div>'
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:14.5px">'+esc(p.name)+'</b><span class="burden b'+(a.placebo?'中':esc(p.burden))+'">'+(a.placebo?'無偏好':'負擔'+esc(p.burden))+'</span></div>'
   +'<div class="muted" style="font-size:12.5px">'+esc(p.job)+'</div>'
   +'<div class="tele-box"><div class="tele-h">投組總市值（股票與債券分帳計價）</div>'
    +'<div class="num" style="font-size:23px;font-weight:800">'+money(x.val)+'</div>'
@@ -2063,7 +2064,7 @@ function filtered(){
 }
 function drawOne(){
  var L=filtered();
- $('drawN').textContent='符合條件 '+L.length.toLocaleString()+' 位（5,000 人抽樣庫）';
+ $('drawN').textContent='符合條件 '+L.length.toLocaleString()+' 位（母體抽樣 5,000 人，含尚未投資者）';
  $('toSim').disabled=!L.length;
  if(!L.length){$('dCard').innerHTML='<p class="muted">沒有符合篩選條件的虛擬客戶，請放寬條件。</p>';curDraw=null;return}
  curDraw=L[Math.floor(Math.random()*L.length)]; renderDraw();
@@ -2145,8 +2146,8 @@ $('toSim').onclick=function(){
 
 // ---------------- Drawer, Clean Mode & Guide FAB ----------------
 var INFO={
- yongfeng:{t:'永豐三個核心問題與驗證設計',b:'<ol><li><b>行為偏誤重現與 5 輪穩定度</b>：5,000 人重跑 5 輪，並和同樣 5,000 人跑出的純資金理性基準線對照。</li><li><b>客群與家庭負擔分層影響</b>：看「預備金月數 × 家庭負擔」與「跨日記憶」如何拉開停扣與改扣差距。</li><li><b>使用邊界（紅綠燈）</b>：動態算無偏好對照組與雙帳戶約束組的答覆雷同率（超過 80% 紅燈失效）。</li></ol>',src:'永豐銀行前瞻金融競賽主題介紹'},
- nudge:{t:'A／B／C 三方案理論與前後台對接',b:'<ul><li><b>方案 A（理性回本與攤平提醒）</b>：結合 0050 滾動回測（'+BT.period+'，'+BT.recovered_12m_pct+'% 在 12 個月內回正，中位 '+BT.median_months+' 個月）與停扣規則釐清（Tversky & Kahneman, 1981；Benartzi & Thaler, 1995）。此數字供前台與規則引擎使用；「AI 實測」的 LLM 通知只用情境開始（2025-03-03）前的資料，改採證交所定期定額人數前 20 名個股與前 20 名 ETF（共 40 檔）的 44 段回檔經驗（95.5% 在 12 個月內回正、中位約 5.5 個月），避免前瞻偏誤。</li><li><b>方案 B（相似客群續扣比例）</b>：以正向社會規範緩衝討論區恐慌。數字採證交所定期定額統計：113 年 8 月大盤單日重挫那個月，0050＋006208 扣款戶數由 454,363 增至 467,257 戶（約 +2.8%）；公開資料只有淨戶數，因此不宣稱「幾成的人繼續扣」。</li><li><b>方案 C（同意後改扣低波動商品）</b>：參考雙帳戶理論（Shefrin & Statman, 2000；Das et al., 2010），讓高負擔或怕波動的客戶把新扣款先轉去低波動債券／貨幣基金，資金續留帳戶。「AI 實測」的 LLM 實驗則以高股息型 ETF 作為改扣標的（金額不變、舊持股不賣）。</li></ul><p>後台測試時拆開單獨量測獨立效果，前台則合併成「A 提醒 → B／C 對話」兩步流程。</p>',src:'參考文獻：Kahneman & Tversky (1979)、Benartzi & Thaler (1995)、Shefrin & Statman (2000)、Das et al. (2010)'},
+ yongfeng:{t:'永豐三個核心問題與驗證設計',b:'<ol><li><b>行為偏誤重現與 5 輪穩定度</b>：5,000 人重跑 5 輪，並和同樣 5,000 人跑出的純資金理性基準線對照。</li><li><b>客群與家庭負擔分層影響</b>：看「預備金月數 × 家庭負擔」與「跨日記憶」如何拉開停扣與改扣差距。</li><li><b>使用邊界（紅綠燈）</b>：動態算無偏好對照組與雙帳戶約束組選同一動作的比例（超過 80% 亮紅燈，規則模型示範）。</li></ol>',src:'永豐銀行前瞻金融競賽主題介紹'},
+ nudge:{t:'A／B／C 三方案理論與前後台對接',b:'<ul><li><b>方案 A（回本提醒）</b>：結合 0050 滾動回測（'+BT.period+'，'+BT.recovered_12m_pct+'% 在 12 個月內回正，中位 '+BT.median_months+' 個月）與停扣規則釐清（Tversky & Kahneman, 1981；Benartzi & Thaler, 1995）。此數字供前台與規則引擎使用；「AI 實測」的 LLM 通知只用情境開始（2025-03-03）前的資料，改採證交所定期定額人數前 20 名個股與前 20 名 ETF（共 40 檔）的 44 段回檔經驗（95.5% 在 12 個月內回正、中位約 5.5 個月），避免前瞻偏誤。</li><li><b>方案 B（相似客群）</b>：以正向社會規範緩衝討論區恐慌。數字採證交所定期定額統計：113 年 8 月大盤單日重挫那個月，0050＋006208 扣款戶數由 454,363 增至 467,257 戶（約 +2.8%）；公開資料只有淨戶數，因此不宣稱「幾成的人繼續扣」。</li><li><b>方案 C（改扣選項）</b>：參考雙帳戶理論（Shefrin & Statman, 2000；Das et al., 2010），讓高負擔或怕波動的客戶把新扣款先轉去低波動債券／貨幣基金，資金續留帳戶。「AI 實測」的 LLM 實驗則以高股息型 ETF 作為改扣標的（金額不變、舊持股不賣）。</li></ul><p>後台測試時拆開單獨量測獨立效果，前台則合併成「A 提醒 → B／C 對話」兩步流程。</p>',src:'參考文獻：Kahneman & Tversky (1979)、Benartzi & Thaler (1995)、Shefrin & Statman (2000)、Das et al. (2010)'},
  chart:{t:'怎麼讀 5,000 人曾停扣比例圖',b:'<p>實線為各方案 60 天內曾經停扣的人數累積走勢（之後恢復扣款者也計入），只看線的高低順序、不看數值：規則模型尚未校準，數值遠高於真實。紫色點線為「純資金理性基準線」（同樣 5,000 人、去掉情緒恐慌與從眾，只看生活費壓力實算）。兩條線的差距是本模型設定的恐慌與從眾因素所造成，不是真實市場的估計值。</p>'},
  reason:{t:'4 項決策權重與單日抽離記憶驗證',b:'<p>每次決策拆解 4 項因素權重（預備金與家庭負擔、跨日記憶、當日盤勢與新聞、提醒文案），加總必為 100%。在 60 天記憶頁按下「抽掉引用記憶重測」，系統會固定前一天為止的持倉與狀態，只把今日引用記憶歸零重算（概念呼應 Turpin et al., 2023）。</p>'},
  memory:{t:'跨日累積記憶與防算錯設計',b:'<ul><li><b>後台程式精算帶入</b>：原股票部位與改扣後的低波動債券分開計價，不讓 AI 心算金額。</li><li><b>分層保存</b>：重大事件（紅點）完整保留，一般日每 10 天壓縮成摘要（藍字）；當天決策實際調閱的記憶會標上黃底「今日引用」。</li><li><b>和 AI 實測的差別</b>：本頁的壓縮與調閱是規則引擎示範；「AI 實測」的 LLM 目前採簡化記憶，每次決策帶入之前所有決定的動作、信心、理由與收過的通知，尚未做壓縮摘要。</li></ul>',src:'Park et al. (2023) Generative Agents'},
@@ -2246,7 +2247,7 @@ var TOUR_STEPS=[
   v:'bank', tab:'銀行端壓測', sel:'#v-bank .dash-top',
   t:'銀行端壓測：5,000 人停扣曲線對照',
   what:'上方可切換四段不重疊的 0050 下跌走勢並重跑；下方比較不推播、A、B、C 四條停扣曲線，以及只看現金流的紫色基準線。',
-  why:'紫色線和不推播線中間的落差，是模型設定的恐慌因素多造成的停扣。往下滑還能切到「無偏好對照組」，看答覆雷同率超過 80% 時何時會亮紅燈。',
+  why:'紫色線和不推播線中間的落差，是模型設定的恐慌因素多造成的停扣。往下滑還能切到「無偏好對照組」，看選同一動作的比例超過 80% 時何時會亮紅燈。',
   tryLabel:'切換急跌走勢並重跑',
   tryFn:function(){
    bSc=0; drawPick();
@@ -2286,7 +2287,7 @@ var TOUR_STEPS=[
  {
   v:'app', tab:'永豐 App 原型', sel:'#v-app .app-stage',
   t:'永豐 App 原型：A 提醒與 B、C 對話流程',
-  what:'上方可切換實驗組、控制組和 3 位抽樣客戶；點左側手機裡的「投資總市值」會跳出 A 提醒和 0050 回本區間圖，再往下看 B 相似客群與 C 低波動改扣。',
+  what:'上方可切換實驗組、控制組和 3 位抽樣客戶；點左側手機裡的「投資總市值」會跳出 A 提醒和 0050 回本區間圖，再往下看 B 相似客群與 C 改扣選項。',
   why:'客戶看到的手機畫面不放任何實驗用語，清楚區分停扣不等於賣出、保留同等停扣選項，替代商品開關預設關閉，也不把 0050 列進低波動改扣清單。',
   tryLabel:'點開手機 A 提醒與回本圖',
   tryFn:function(){
@@ -2296,8 +2297,8 @@ var TOUR_STEPS=[
   }
  },
  {
-  v:'draw', tab:'5,000 人抽樣庫', sel:'#v-draw .drawwrap',
-  t:'5,000 人抽樣庫：31 欄資料與官方出處',
+  v:'draw', tab:'母體抽樣 5,000 人', sel:'#v-draw .drawwrap',
+  t:'母體抽樣 5,000 人：31 欄資料與官方出處',
   what:'上方依主計總處的就業狀態、從業身分、18 大行業與家庭負擔篩選抽人；點卡片上任何一欄，右側就會捲到對應的統計來源和生成方式。',
   why:'每個欄位（包含個人所得五等分位門檻）都能對回原始統計出處；按卡片下方的按鈕，可以把剛抽出的這個人直接帶去「60 天記憶」重跑。',
   tryLabel:'隨機抽一位並查所得出處',
@@ -2468,7 +2469,7 @@ show('home');
  var el=document.getElementById('llmData'); if(!el)return;
  var D=JSON.parse(el.textContent), A=D.agents, M=D.meta, C=D.calib, ARMS=D.arms||null;
  var NAME={1:'續扣',2:'減額',3:'轉扣低波動',4:'停扣'};
- var ARMNAME={A:'A 回本提醒',B:'B 相似投資人',C:'C 改扣低波動'};
+ var ARMNAME={A:'A 回本提醒',B:'B 相似客群',C:'C 改扣選項'};
  var grp='全部', cur=null, built=false, arm=null;
  function $(i){return document.getElementById(i)}
  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
