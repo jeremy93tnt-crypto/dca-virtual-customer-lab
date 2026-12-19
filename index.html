@@ -604,6 +604,16 @@ svg text{fill:var(--muted);font-size:12px}
   <p class="lead full-only">從最新 31 欄 23 萬母體裡有做定期定額的 <b class="num" id="poolN"></b> 人中抽出 <b>5,000 位</b>作為測試庫，搭配 4 段互不重疊的真實台股 0050 下跌走勢（已遮蔽日期與代碼）。後台先拆開測 A、B、C 各自的獨立效果，前台再合併成兩階段體驗。</p>
   <p class="lead brief-only">最新 31 欄母體抽出 <b>5,000 位</b>定期定額客戶 × 4 段不重疊真實台股 0050 下跌路徑。</p>
 <p class="note"><b>這一頁怎麼看：</b>這是規則模型示範，不是 LLM。恐慌程度與 A、B、C 的效果大小是本研究設定的參數，尚未用真實資料校準；急跌、高震盪與熊市情境的停扣率遠高於真實（2025 年 4 月真實定期定額戶數月減幅為 3.5%–8.7%）。因此只用來示範流程與比較假設，停扣率和方案成效請以「AI 實測」為準。</p>
+<div class="card" id="pushHow" style="padding:14px 18px">
+  <h3 style="margin:0 0 8px">推播怎麼送（四組各自跑一次，互不混合）</h3>
+  <ul class="small" style="margin:0;padding-left:18px;line-height:1.75">
+    <li><b>誰收到：</b>同一批 5,000 人分別跑「不推播、A、B、C」四次；A／B／C 組的人全部都會收到該組的通知，不推播組完全不發。</li>
+    <li><b>什麼時候送：</b>大盤累計下跌達 4%，或單日跌超過 2.2% 的第一天，由 App 推播一則通知，60 天內只送一次（本情境為<b id="pushDay">第 — 天</b>，即右圖紅色虛線）。</li>
+    <li><b>什麼時候生效：</b>通知不會逼客戶當場決定；要等下一個本來就會做決定的時點，也就是扣款前一天，或單日跌 2% 以上的那天，客戶才會帶著這則通知重新考慮要不要續扣。</li>
+    <li><b>C 的特別之處：</b>C 只提供低波動改扣的選項，預設關閉，要客戶自行開啟才會改扣。前台 App 實際上是兩階段（先跳 A，進對話後再給 B、C），這一頁為了比較才把三個拆開各跑一次。</li>
+  </ul>
+  <div id="pushTexts" class="small" style="margin-top:10px;display:grid;gap:6px"></div>
+</div>
 
   <!-- Top Config Bar -->
   <div class="card" style="padding:14px 18px">
@@ -634,7 +644,7 @@ svg text{fill:var(--muted);font-size:12px}
     </div>
 
     <div class="card" style="margin-bottom:16px;display:flex;flex-direction:column">
-      <h3>60 天內曾停扣的人數比例（附純資金理性基準線） <button class="i" data-info="chart" aria-label="圖表說明">i</button></h3>
+      <h3>60 天內停扣人數的累積走勢（只比高低，不代表真實停扣率） <button class="i" data-info="chart" aria-label="圖表說明">i</button></h3>
       <div id="lineChart" style="flex:1"></div>
       <div class="legend" id="lineLegend"></div>
       <p class="muted full-only" style="font-size:12px;margin:6px 0 0">灰色「不推播」與紫色虛線（不考慮恐慌、純看現金流壓力）之間的差距，是本模型設定的恐慌與從眾因素多造成的停扣。</p>
@@ -668,7 +678,7 @@ svg text{fill:var(--muted);font-size:12px}
     <div id="subGroups">
       <div class="seg" id="gDim"></div>
       <div style="overflow-x:auto"><table class="gtable" id="gTable"></table></div>
-      <p class="note">表中數字為該分組 60 天內曾經停扣的人數比例（之後恢復扣款者也計入，5 輪平均），括號為與不推播相比的增減；選 C 時，部分壓力高的客戶會改成「停扣原股票、新扣款改買低波動債券 ETF」，資金仍留在帳戶裡。</p>
+      <p class="note">表中為各分組內 A、B、C 的名次：依 60 天內曾停扣的人數比較，越少越前面（之後恢復扣款者也計入，5 輪平均）；括號為和不推播相比少停扣、多停扣或差不多。規則模型尚未校準，所以只比高低、不列停扣率。選 C 時，部分壓力高的客戶會改成「停扣原股票、新扣款改買低波動債券 ETF」，資金仍留在帳戶裡。</p>
     </div>
 
     <div id="subLights" style="display:none">
@@ -1288,7 +1298,7 @@ function simulate(a,s,nu,run,trace,useMemOverride,rationalOnly){
    var totalVal = stockUnits*px + bondUnits*bondPx;
    days.push({
     d:d, px:px, dd:dd, chg:chg, news:news, act:act, why:why, cite:cite, citedMemIds:citedMemIds,
-    conf:conf, weights:weights, push:gotPush?nu.txt(a,dd):'', val:totalVal, stockVal:stockUnits*px, bondVal:bondUnits*bondPx, cost:contrib,
+    conf:conf, weights:weights, fromModel:!!evRes, push:gotPush?nu.txt(a,dd):'', val:totalVal, stockVal:stockUnits*px, bondVal:bondUnits*bondPx, cost:contrib,
     memN:mem.length, deduct:isDeduct, decide:decide, trig:decide?trig:'', dd2:DDays, perDeduction:perDeduction,
     snap:{rVal:rVal, gotN:gotN, showN:showN, shock:shockBefore, regret:regretBefore, stBefore:stBefore}
    });
@@ -1452,8 +1462,8 @@ function renderGroups(list,res){
  var h='<tr><th>'+D.k+'</th><th class="n">樣本數</th><th class="n">不推播</th>'+cands.map(function(n){return '<th class="n">'+n.short+'</th>'}).join('')+'</tr>';
  names.forEach(function(g){
   var o=out[g], b=o.none, small=o.n<100;
-  h+='<tr'+(small?' style="opacity:.55"':'')+'><td>'+g+(small?' <span class="small muted">（樣本少）</span>':'')+'</td><td class="n">'+o.n.toLocaleString()+'</td><td class="n">'+b.toFixed(1)+'%</td>'
-   + cands.map(function(n){var v=o[n.id],df=v-b;return '<td class="n" style="color:'+(small?'var(--sub)':df<=-1.5?'var(--st-good)':df>=1.5?'var(--st-danger)':'var(--text)')+'">'+v.toFixed(1)+'% <span class="small">('+pp(df)+')</span></td>'}).join('')+'</tr>';
+  h+='<tr'+(small?' style="opacity:.55"':'')+'><td>'+g+(small?' <span class="small muted">（樣本少）</span>':'')+'</td><td class="n">'+o.n.toLocaleString()+'</td><td class="n">基準</td>'
+   + cands.map(function(n){var v=o[n.id],df=v-b,r=1;cands.forEach(function(m){if(o[m.id]<v)r++});return '<td class="n" style="color:'+(small?'var(--sub)':df<=-1.5?'var(--st-good)':df>=1.5?'var(--st-danger)':'var(--text)')+'">第 '+r+' 名 <span class="small">（'+(df<=-1.5?'少停扣':df>=1.5?'多停扣':'差不多')+'）</span></td>'}).join('')+'</tr>';
  });
  $('gTable').innerHTML=h;
 }
@@ -1490,7 +1500,12 @@ function renderAiReactions(s, consensus, bestNudgeId){
   var tr=traces[idx];
   var td=tr.days[targetD-1];
   var act=td.act, conf=td.conf, why=td.why, w=td.weights, cite=td.cite;
-  if(!td.decide){
+  // 已停扣或已改扣的人當天沒有重新評估，程式只沿用原設定，不拆因素占比
+  var held = td.decide ? !td.fromModel : (td.act==='stop'||td.act==='switch');
+  if(held && !td.decide){
+   why = td.act==='stop' ? '還在停扣觀望中，今天沒有遇到扣款日或急跌，沒有重新考慮。' : '新扣款維持改買低波動債券 ETF，原本的台股沒賣，今天沒有重新考慮。';
+  }
+  if(!td.decide && !held){
    var ev=evalDecision(ag,td.dd,td.chg,td.news,nu,td.snap.gotN,td.snap.showN,td.snap.shock,td.snap.regret,true,td.snap.rVal,false);
    var mm=buildMonologue(ag,td.d,td.dd,td.chg,td.news,nu,td.snap.gotN,ev,true,tr.mem.filter(function(m){return m.d<td.d}));
    act=ev.act; conf=ev.conf; why=mm.why; w=ev.weights; cite=mm.cite;
@@ -1501,19 +1516,22 @@ function renderAiReactions(s, consensus, bestNudgeId){
   jsonDump.push({
    engine:'rule_model_v5',
    scenario:s.name, nudge_plan:nu.id, agent_id:ag.p.id, day:targetD,
-   action_code:act, action_label:A[0], confidence:conf,
-   why_weights_pct:{safety_and_burden:w.safe, memory:w.mem, market_and_news:w.mkt, nudge_framing:w.nudge},
-   sum_check:w.safe+w.mem+w.mkt+w.nudge,
+   action_code:act, action_label:A[0], re_evaluated_today:!held,
+   why_weights_pct:held?null:{safety_and_burden:w.safe, memory:w.mem, market_and_news:w.mkt, nudge_framing:w.nudge},
+   sum_check:held?null:w.safe+w.mem+w.mkt+w.nudge,
    cited_inputs:cite, inner_monologue:why
   });
   return '<div class="ai-box'+(isBest?' best':'')+'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
     +'<b style="color:'+nu.col+';font-size:14.5px">'+esc(nu.short)+'</b>'
-    +(isBest?'<span class="pill" style="border-color:#99F6E4;background:#ECFDF5;color:#0F766E">本情境留客最高</span>':'<span class="muted" style="font-size:12px">第 '+targetD+' 天</span>')
+    +(isBest?'<span class="pill" title="指 5,000 人整體的排名，這位客戶個人的結果可能不同" style="border-color:#99F6E4;background:#ECFDF5;color:#0F766E">此方案整體第 1 名</span>':'<span class="muted" style="font-size:12px">第 '+targetD+' 天</span>')
    +'</div>'
-   +'<div style="display:flex;align-items:center;gap:8px"><span class="dchip '+A[1]+'">'+A[0]+'</span><span class="muted small num">把握度 '+conf+'%</span></div>'
+   +'<div style="display:flex;align-items:center;gap:8px"><span class="dchip '+A[1]+'">'+A[0]+'</span></div>'
    +'<div class="qtxt">「'+esc(why)+'」</div>'
-   +'<div>'
+   +(held
+    ? '<div class="muted small" style="border-top:1px dashed var(--line);padding-top:8px">'+(act==='keep'?'依記憶決定恢復扣款（固定規則，不拆因素占比）。':'維持原設定，今天沒有重新評估，所以不顯示因素占比。')+'</div>'
+    : '<div>'
+    +'<div class="muted" style="font-size:11.5px;margin-bottom:4px">這次決定的因素占比（規則模型依公式拆分）</div>'
     +'<div class="stack-bar" title="決策因素占比（安全/記憶/市場/文案）">'
      +'<span style="width:'+w.safe+'%;background:var(--st-danger)"></span>'
      +'<span style="width:'+w.mem+'%;background:var(--st-warn)"></span>'
@@ -1526,7 +1544,7 @@ function renderAiReactions(s, consensus, bestNudgeId){
      +'<span>市場 <b style="color:var(--text)">'+w.mkt+'%</b></span>'
      +'<span>文案 <b style="color:var(--text)">'+w.nudge+'%</b></span>'
     +'</div>'
-   +'</div></div>';
+   +'</div>')+'</div>';
  }).join('');
  $('aiReactionGrid').innerHTML=cards;
  $('aiJsonPre').textContent=JSON.stringify(jsonDump,null,2);
@@ -1541,7 +1559,9 @@ function renderBank(s,list,res,benchCurve,consensus){
   R.diffs=R.runs.map(function(v,k){return v-res.none.runs[k]}); R.dm=mean(R.diffs);
   var neg=R.diffs.filter(function(x){return x<0}).length, pos=R.diffs.filter(function(x){return x>0}).length, same=Math.max(neg,pos);
   R.lamp=(same===RUNS&&Math.abs(R.dm)>=1)?'g':(same>=4&&Math.abs(R.dm)>=0.5)?'y':'r';
+  R.lessRuns=neg;
  });
+ cands.forEach(function(n){res[n.id].rkRuns=res[n.id].runs.map(function(v,k){var r=1;cands.forEach(function(m){if(res[m.id].runs[k]<v)r++});return r})});
  var best=cands.slice().sort(function(a,b){return res[a.id].m-res[b.id].m})[0], B=res[best.id];
  var ppl=function(x){return Math.round(x/100*NB).toLocaleString('en-US')};
  // 規則模型的係數為理論設定、未經校準，停扣率遠高於真實；頭條只呈現方案的相對排序
@@ -1564,17 +1584,17 @@ function renderBank(s,list,res,benchCurve,consensus){
  var W=680, H=260, P={l:42, r:78, t:16, b:28};
  var mx=Math.max(benchCurve[DAYS], Math.max.apply(0,list.map(function(n){return res[n.id].curve[DAYS]})))*1.16 + 2;
  var X=function(d){return P.l+(d-1)*(W-P.l-P.r)/(DAYS-1)}, Y=function(v){return P.t+(1-v/mx)*(H-P.t-P.b)};
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="60 天內曾停扣比例折線圖">';
- for(var g=0;g<=4;g++){var v=mx*g/4; svg+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E5E7EB" stroke-dasharray="3 4"/><text x="4" y="'+(Y(v)+4)+'" class="num">'+v.toFixed(0)+'%</text>';}
- svg+='<line x1="'+X(s.nday)+'" x2="'+X(s.nday)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+(X(s.nday)+5)+'" y="'+(P.t+11)+'" style="fill:var(--brand);font-size:11px;font-weight:700">第'+s.nday+'天提醒</text>';
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="60 天內停扣人數累積走勢圖">';
+ for(var g=0;g<=4;g++){var v=mx*g/4; svg+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E5E7EB" stroke-dasharray="3 4"/>';}
+ svg+='<text x="4" y="'+(P.t+4)+'" style="font-size:11px">較多</text><text x="4" y="'+(H-P.b)+'" style="font-size:11px">較少</text>';
+ svg+='<line x1="'+X(s.nday)+'" x2="'+X(s.nday)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+(X(s.nday)+5)+'" y="'+(P.t+11)+'" style="fill:var(--brand);font-size:11px;font-weight:700">第'+s.nday+'天送出通知</text>';
  svg+='<polyline fill="none" stroke="var(--st-bench)" stroke-width="1.7" stroke-dasharray="2 4" opacity=".9" points="'+benchCurve.slice(1).map(function(v,i){return X(i+1).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')+'"/>';
 
- var labs=[{y:Y(benchCurve[DAYS]), t:benchCurve[DAYS].toFixed(1)+'%', col:'var(--st-bench)'}];
+ var labs=[];
  list.forEach(function(n){
   var c=res[n.id].curve;
   svg+='<polyline fill="none" stroke="'+n.col+'" stroke-width="'+(n.id==='none'?2.0:2.6)+'"'+(n.id==='none'?' stroke-dasharray="6 4"':'')+' points="'+c.slice(1).map(function(v,i){return X(i+1).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')+'"/>';
   svg+='<circle cx="'+X(DAYS).toFixed(1)+'" cy="'+Y(c[DAYS]).toFixed(1)+'" r="3.5" fill="'+n.col+'"/>';
-  labs.push({y:Y(c[DAYS]), t:c[DAYS].toFixed(1)+'%', col:n.col});
  });
  labs.sort(function(a,b){return a.y-b.y});
  for(var q=1;q<labs.length;q++){if(labs[q].y-labs[q-1].y<16)labs[q].y=labs[q-1].y+16}
@@ -1588,16 +1608,21 @@ function renderBank(s,list,res,benchCurve,consensus){
  $('lineChart').innerHTML=svg+'</svg>';
  $('lineLegend').innerHTML=list.map(function(n){return '<span><i style="background:'+n.col+'"></i>'+n.short+'</span>'}).join('')+'<span><i style="background:var(--st-bench)"></i>純資金理性基準線（無恐慌模擬）</span>';
 
+ $('pushDay').textContent='第 '+s.nday+' 天';
+ var sampleAgent={safeM:3,burden:'中'}, pushDd=s.px[s.nday]-1;
+ $('pushTexts').innerHTML=NU.filter(function(n){return n.id!=='none'}).map(function(n){
+  return '<div style="border-left:3px solid '+n.col+';padding:5px 10px;background:var(--elev);border-radius:0 6px 6px 0"><b style="color:'+n.col+'">'+n.short+' 的通知內容：</b>'+esc(n.txt(sampleAgent,pushDd))+'</div>';
+ }).join('')+'<div class="muted" style="font-size:12px">C 文案中的預備金月數依每位客戶帶入，此處以 3 個月為例。</div>';
  renderAiReactions(s, consensus, best.id);
  renderGroups(list,res);
 
  var L=cands.map(function(n){
   var R=res[n.id];
   var t={g:'5 輪重跑方向全部一致；方案效果來自模型設定，只代表重跑結果穩定，不能證明真實有效',y:'至少 4 輪方向一致，建議針對高壓力客群分開處理',r:'和對照組差距在隨機誤差內，不宜單獨宣稱有效'}[R.lamp];
-  return '<div class="light"><span class="lamp '+R.lamp+'"></span><div><b>「'+n.short+'」較不推播 '+pp(R.dm)+' 個百分點</b><div class="muted small">'+t+'</div><div class="runs">'+R.diffs.map(function(x,k){return '<span>第'+(k+1)+'輪 '+pp(x)+'</span>'}).join('')+'</div></div></div>';
+  return '<div class="light"><span class="lamp '+R.lamp+'"></span><div><b>「'+n.short+'」5 輪中有 '+R.lessRuns+' 輪比不推播少停扣</b><div class="muted small">'+t+'</div><div class="runs">'+R.rkRuns.map(function(x,k){return '<span>第'+(k+1)+'輪 第 '+x+' 名</span>'}).join('')+'</div></div></div>';
  }).join('');
  L+='<div class="light"><span class="lamp '+(consensus.constrainedPct<80?'g':'r')+'"></span><div><b>雙帳戶約束答覆雷同率 '+consensus.constrainedPct+'%（'+(consensus.constrainedPct<80?'低於':'超過')+' 80% 門檻） vs. 無約束對照組 '+consensus.placeboPct+'%（'+(consensus.placeboPct>80?'超過':'未超過')+' 80%）</b><div class="muted small">於本情境第 '+s.peakDay+' 天試算：'+(consensus.constrainedPct<80?'帶入預備金與家庭負擔後，不同客群反應有差別。':'跌幅太大，多數虛擬客戶都選同一個動作，本情境分不出客群差異，依本研究標準不宜採信。')+'無偏好對照組的固定反應是程式設定，用來示範警示機制，不是 LLM 實測。這裡算的是選同一動作的人數占比，和報告比對理由文字的雷同率不同。</div></div></div>';
- L+='<div class="light"><span class="lamp r"></span><div><b>不可將「'+B.m.toFixed(1)+'% 停扣率」直接當成上線後的商業 KPI</b><div class="muted small">本 5,000 人壓測是尚未校準的規則模型，A／B／C 的先後也受參數設定影響；正式上線前仍須比對歷史買回資料並做小流量灰度測試。</div></div></div>';
+ L+='<div class="light"><span class="lamp r"></span><div><b>不可將規則模型的停扣率直接當成上線後的商業 KPI</b><div class="muted small">本 5,000 人壓測是尚未校準的規則模型，A／B／C 的先後也受參數設定影響；正式上線前仍須比對歷史買回資料並做小流量灰度測試。</div></div></div>';
  $('lights').innerHTML=L;
 }
 
@@ -2122,7 +2147,7 @@ $('toSim').onclick=function(){
 var INFO={
  yongfeng:{t:'永豐三個核心問題與驗證設計',b:'<ol><li><b>行為偏誤重現與 5 輪穩定度</b>：5,000 人重跑 5 輪，並和同樣 5,000 人跑出的純資金理性基準線對照。</li><li><b>客群與家庭負擔分層影響</b>：看「預備金月數 × 家庭負擔」與「跨日記憶」如何拉開停扣與改扣差距。</li><li><b>使用邊界（紅綠燈）</b>：動態算無偏好對照組與雙帳戶約束組的答覆雷同率（超過 80% 紅燈失效）。</li></ol>',src:'永豐銀行前瞻金融競賽主題介紹'},
  nudge:{t:'A／B／C 三方案理論與前後台對接',b:'<ul><li><b>方案 A（理性回本與攤平提醒）</b>：結合 0050 滾動回測（'+BT.period+'，'+BT.recovered_12m_pct+'% 在 12 個月內回正，中位 '+BT.median_months+' 個月）與停扣規則釐清（Tversky & Kahneman, 1981；Benartzi & Thaler, 1995）。此數字供前台與規則引擎使用；「AI 實測」的 LLM 通知只用情境開始（2025-03-03）前的資料，改採證交所定期定額人數前 20 名個股與前 20 名 ETF（共 40 檔）的 44 段回檔經驗（95.5% 在 12 個月內回正、中位約 5.5 個月），避免前瞻偏誤。</li><li><b>方案 B（相似客群續扣比例）</b>：以正向社會規範緩衝討論區恐慌。數字採證交所定期定額統計：113 年 8 月大盤單日重挫那個月，0050＋006208 扣款戶數由 454,363 增至 467,257 戶（約 +2.8%）；公開資料只有淨戶數，因此不宣稱「幾成的人繼續扣」。</li><li><b>方案 C（同意後改扣低波動商品）</b>：參考雙帳戶理論（Shefrin & Statman, 2000；Das et al., 2010），讓高負擔或怕波動的客戶把新扣款先轉去低波動債券／貨幣基金，資金續留帳戶。「AI 實測」的 LLM 實驗則以高股息型 ETF 作為改扣標的（金額不變、舊持股不賣）。</li></ul><p>後台測試時拆開單獨量測獨立效果，前台則合併成「A 提醒 → B／C 對話」兩步流程。</p>',src:'參考文獻：Kahneman & Tversky (1979)、Benartzi & Thaler (1995)、Shefrin & Statman (2000)、Das et al. (2010)'},
- chart:{t:'怎麼讀 5,000 人曾停扣比例圖',b:'<p>實線為各方案 60 天內曾經停扣的人數比例（之後恢復扣款者也計入）；紫色點線為「純資金理性基準線」（同樣 5,000 人、去掉情緒恐慌與從眾，只看生活費壓力實算）。兩條線的差距是本模型設定的恐慌與從眾因素所造成，不是真實市場的估計值。</p>'},
+ chart:{t:'怎麼讀 5,000 人曾停扣比例圖',b:'<p>實線為各方案 60 天內曾經停扣的人數累積走勢（之後恢復扣款者也計入），只看線的高低順序、不看數值：規則模型尚未校準，數值遠高於真實。紫色點線為「純資金理性基準線」（同樣 5,000 人、去掉情緒恐慌與從眾，只看生活費壓力實算）。兩條線的差距是本模型設定的恐慌與從眾因素所造成，不是真實市場的估計值。</p>'},
  reason:{t:'4 項決策權重與單日抽離記憶驗證',b:'<p>每次決策拆解 4 項因素權重（預備金與家庭負擔、跨日記憶、當日盤勢與新聞、提醒文案），加總必為 100%。在 60 天記憶頁按下「抽掉引用記憶重測」，系統會固定前一天為止的持倉與狀態，只把今日引用記憶歸零重算（概念呼應 Turpin et al., 2023）。</p>'},
  memory:{t:'跨日累積記憶與防算錯設計',b:'<ul><li><b>後台程式精算帶入</b>：原股票部位與改扣後的低波動債券分開計價，不讓 AI 心算金額。</li><li><b>分層保存</b>：重大事件（紅點）完整保留，一般日每 10 天壓縮成摘要（藍字）；當天決策實際調閱的記憶會標上黃底「今日引用」。</li><li><b>和 AI 實測的差別</b>：本頁的壓縮與調閱是規則引擎示範；「AI 實測」的 LLM 目前採簡化記憶，每次決策帶入之前所有決定的動作、信心、理由與收過的通知，尚未做壓縮摘要。</li></ul>',src:'Park et al. (2023) Generative Agents'},
  timing:{t:'事件觸發決策（為什麼不天天重算）',b:'<p>一般定期定額投資人不會每天盯盤。系統只在<b>① 扣款前一日、② 單日急跌逾 2%</b> 觸發決策；收到 App 提醒不會多一次決定機會，會在下一次決策時發揮作用，其餘日子沿用原設定，較貼近真實行為，也能省下約 8 成 LLM 呼叫成本。</p>'}
