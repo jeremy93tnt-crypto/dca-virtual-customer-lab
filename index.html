@@ -605,14 +605,14 @@ svg text{fill:var(--muted);font-size:12px}
   <p class="lead brief-only">最新 31 欄母體抽出 <b>5,000 位</b>定期定額客戶 × 4 段不重疊真實台股 0050 下跌路徑。</p>
 <p class="note"><b>這一頁怎麼看：</b>這是規則模型示範，不是 LLM。恐慌程度與 A、B、C 的效果大小是本研究設定的參數，尚未用真實資料校準；急跌、高震盪與熊市情境的停扣率遠高於真實（2025 年 4 月真實定期定額戶數月減幅為 3.5%–8.7%）。因此只用來示範流程與比較假設，停扣率和方案成效請以「AI 實測」為準。</p>
 <div class="card" id="pushHow" style="padding:14px 18px">
-  <h3 style="margin:0 0 8px">推播怎麼送（四組各自跑一次，互不混合）</h3>
-  <ul class="small" style="margin:0;padding-left:18px;line-height:1.75">
+  <h3 style="margin:0 0 10px;font-size:17px">推播怎麼送（四組各自跑一次，互不混合）</h3>
+  <ul style="margin:0;padding-left:20px;line-height:1.8;font-size:15px">
     <li><b>誰收到：</b>同一批 5,000 人分別跑「不推播、A、B、C」四次；A／B／C 組的人全部都會收到該組的通知，不推播組完全不發。</li>
     <li><b>什麼時候送：</b>大盤累計下跌達 4%，或單日跌超過 2.2% 的第一天，由 App 推播一則通知，60 天內只送一次（本情境為<b id="pushDay">第 — 天</b>，即右圖紅色虛線）。</li>
     <li><b>什麼時候生效：</b>通知不會逼客戶當場決定；要等下一個本來就會做決定的時點，也就是扣款前一天，或單日跌 2% 以上的那天，客戶才會帶著這則通知重新考慮要不要續扣。</li>
     <li><b>C 的特別之處：</b>C 只提供低波動改扣的選項，預設關閉，要客戶自行開啟才會改扣。前台 App 實際上是兩階段（先跳 A，進對話後再給 B、C），這一頁為了比較才把三個拆開各跑一次。</li>
   </ul>
-  <div id="pushTexts" class="small" style="margin-top:10px;display:grid;gap:6px"></div>
+  <div id="pushTexts" style="margin-top:12px;display:grid;gap:8px;font-size:14.5px"></div>
 </div>
 
   <!-- Top Config Bar -->
@@ -1529,9 +1529,9 @@ function renderAiReactions(s, consensus, bestNudgeId){
    +'<div style="display:flex;align-items:center;gap:8px"><span class="dchip '+A[1]+'">'+A[0]+'</span></div>'
    +'<div class="qtxt">「'+esc(why)+'」</div>'
    +(held
-    ? '<div class="muted small" style="border-top:1px dashed var(--line);padding-top:8px">'+(act==='keep'?'依記憶決定恢復扣款（固定規則，不拆因素占比）。':'維持原設定，今天沒有重新評估，所以不顯示因素占比。')+'</div>'
+    ? '<div class="muted" style="border-top:1px dashed var(--line);padding-top:8px;font-size:14px">'+(act==='keep'?'依記憶決定恢復扣款（固定規則，不拆因素占比）。':'維持原設定，今天沒有重新評估，所以不顯示因素占比。')+'</div>'
     : '<div>'
-    +'<div class="muted" style="font-size:11.5px;margin-bottom:4px">這次決定的因素占比（規則模型依公式拆分）</div>'
+    +'<div class="muted" style="font-size:13px;margin-bottom:4px">這次決定的因素占比（規則模型依公式拆分）</div>'
     +'<div class="stack-bar" title="決策因素占比（安全/記憶/市場/文案）">'
      +'<span style="width:'+w.safe+'%;background:var(--st-danger)"></span>'
      +'<span style="width:'+w.mem+'%;background:var(--st-warn)"></span>'
@@ -1586,8 +1586,8 @@ function renderBank(s,list,res,benchCurve,consensus){
  var X=function(d){return P.l+(d-1)*(W-P.l-P.r)/(DAYS-1)}, Y=function(v){return P.t+(1-v/mx)*(H-P.t-P.b)};
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="60 天內停扣人數累積走勢圖">';
  for(var g=0;g<=4;g++){var v=mx*g/4; svg+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E5E7EB" stroke-dasharray="3 4"/>';}
- svg+='<text x="4" y="'+(P.t+4)+'" style="font-size:11px">較多</text><text x="4" y="'+(H-P.b)+'" style="font-size:11px">較少</text>';
- svg+='<line x1="'+X(s.nday)+'" x2="'+X(s.nday)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+(X(s.nday)+5)+'" y="'+(P.t+11)+'" style="fill:var(--brand);font-size:11px;font-weight:700">第'+s.nday+'天送出通知</text>';
+ svg+='<text x="4" y="'+(P.t+4)+'" style="font-size:13px">較多</text><text x="4" y="'+(H-P.b)+'" style="font-size:13px">較少</text>';
+ svg+='<line x1="'+X(s.nday)+'" x2="'+X(s.nday)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+(X(s.nday)+5)+'" y="'+(P.t+11)+'" style="fill:var(--brand);font-size:13px;font-weight:700">第'+s.nday+'天送出通知</text>';
  svg+='<polyline fill="none" stroke="var(--st-bench)" stroke-width="1.7" stroke-dasharray="2 4" opacity=".9" points="'+benchCurve.slice(1).map(function(v,i){return X(i+1).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')+'"/>';
 
  var labs=[];
@@ -1612,7 +1612,7 @@ function renderBank(s,list,res,benchCurve,consensus){
  var sampleAgent={safeM:3,burden:'中'}, pushDd=s.px[s.nday]-1;
  $('pushTexts').innerHTML=NU.filter(function(n){return n.id!=='none'}).map(function(n){
   return '<div style="border-left:3px solid '+n.col+';padding:5px 10px;background:var(--elev);border-radius:0 6px 6px 0"><b style="color:'+n.col+'">'+n.short+' 的通知內容：</b>'+esc(n.txt(sampleAgent,pushDd))+'</div>';
- }).join('')+'<div class="muted" style="font-size:12px">C 文案中的預備金月數依每位客戶帶入，此處以 3 個月為例。</div>';
+ }).join('')+'<div class="muted" style="font-size:13.5px">C 文案中的預備金月數依每位客戶帶入，此處以 3 個月為例。</div>';
  renderAiReactions(s, consensus, best.id);
  renderGroups(list,res);
 
