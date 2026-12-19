@@ -58,6 +58,17 @@ a{color:var(--brand)}
 .ghost-cta:hover{background:var(--brand-cta);color:#FFFFFF;border-color:var(--brand-cta)}
 .sp-mainbar{max-width:1170px;margin:0 auto;padding:0 20px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand-grp{display:flex;align-items:center;gap:14px;flex-shrink:0;flex-wrap:wrap}
+.clean-btn{display:inline-flex;align-items:center;gap:7px;margin-left:-6px;padding:6px 12px 6px 7px;border-radius:6px;border:1px solid #E3C9CC;background:linear-gradient(180deg,#FFFFFF 0%,#FBF4F4 100%);color:#8E1420;font-size:13.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap;box-shadow:0 1px 3px rgba(142,20,32,.08);transition:transform .14s,box-shadow .14s,background .14s,border-color .14s}
+.clean-btn .cb-ico{width:26px;height:26px;border-radius:5px;background:#FBE7E9;color:#C3182A;display:grid;place-items:center;flex-shrink:0;transition:background .14s,color .14s}
+.clean-btn .cb-ico svg{width:16px;height:16px}
+.clean-btn:hover{transform:translateY(-1px);border-color:#C3182A;box-shadow:0 4px 12px rgba(195,24,38,.16)}
+.clean-btn:focus-visible{outline:2px solid #C3182A;outline-offset:2px}
+.clean-btn.on{background:#2E2E2E;border-color:#2E2E2E;color:#FFFFFF;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.clean-btn.on .cb-ico{background:rgba(255,255,255,.16);color:#FFD27A}
+@media(max-width:1140px){.brand-grp{gap:10px}.clean-btn{padding:5px 9px 5px 6px;font-size:12.5px;margin-left:-4px}.clean-btn .cb-ico{width:22px;height:22px}}
+@media(max-width:1140px) and (min-width:961px){.brand-grp{gap:8px}.topbar .sp-mainbar{gap:8px}.nav-tabs .ntab{padding:0 6px;font-size:13px}.clean-btn{gap:5px;padding:5px 8px 5px 5px}}
+@media(prefers-reduced-motion:reduce){.clean-btn{transition:none}.clean-btn:hover{transform:none}}
+.rich-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#FFF4D6;border:1px solid #E8C96A;color:#5A4300;font-size:12px;font-weight:700;vertical-align:2px;cursor:help}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;color:var(--text)}
 .logo{width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14.5px;color:#FFFFFF}
 .brand-t{display:flex;flex-direction:column;line-height:1.2}
@@ -458,14 +469,14 @@ svg text{fill:var(--muted);font-size:12px}
 @media(max-width:600px){.llm-row{grid-template-columns:minmax(0,1fr) 64px;gap:4px 8px}.llm-row > .llm-bar{grid-column:1/-1;grid-row:2}.llm-row .lab b{display:inline;margin-right:6px}}
 </style>
 </head>
-<body><div id="publicNotice" style="background:#FFF4D6;color:#5A4300;border-bottom:1px solid #E8C96A;padding:8px 16px;font-size:14px;line-height:1.5;text-align:center">學生競賽研究作品（台灣金融研訓院「前瞻金融研究競賽」永豐銀行主題），<b>不是永豐銀行官方網站或 App</b>。所有客戶皆為依公開統計產生的虛擬資料，不構成投資建議。</div>
+<body>
+<div id="publicNotice" style="background:#FFF4D6;color:#5A4300;border-bottom:1px solid #E8C96A;padding:8px 16px;font-size:14px;line-height:1.5;text-align:center">學生競賽研究作品（台灣金融研訓院「前瞻金融研究競賽」永豐銀行主題），<b>不是永豐銀行官方網站或 App</b>。所有客戶皆為依公開統計產生的虛擬資料，不構成投資建議。</div>
 
 <header class="topbar">
   <div class="sp-util">
     <div class="sp-util-in">
       <span class="sp-crumb">永豐銀行前瞻金融競賽｜定期定額行為模擬與助推測試平台</span>
       <div class="top-actions">
-        <button class="ghost" id="cleanBtn" type="button" title="切換「重點簡報模式」與「完整研究說明」">重點簡報模式</button>
         <button class="ghost" type="button" data-embed="embedApp" title="單檔離線開啟獨立永豐 App 原型">App ↗</button>
         <button class="ghost ghost-cta" id="reqBtn" type="button">痛點解決</button>
       </div>
@@ -485,6 +496,7 @@ svg text{fill:var(--muted);font-size:12px}
         <span class="tb-txt"><b>操作說明</b></span>
         <span class="tb-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
       </button>
+      <button class="clean-btn" id="cleanBtn" type="button" aria-pressed="false" title="切換「重點簡報模式」與「完整研究說明」"><span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></span><span class="cb-txt" id="cleanTxt">重點簡報模式</span></button>
     </div>
     <nav class="nav-tabs" id="tabs" role="tablist" aria-label="主要功能頁籤">
       <button class="ntab on" role="tab" aria-selected="true" data-v="home">總覽</button>
@@ -806,6 +818,7 @@ svg text{fill:var(--muted);font-size:12px}
           <select id="fInd" aria-label="行業大類"><option value="">行業大類不限</option></select>
           <select id="fBurden" aria-label="家庭負擔"><option value="">家庭負擔不限</option><option value="低">家庭負擔：低</option><option value="中">家庭負擔：中</option><option value="高">家庭負擔：高</option></select>
           <select id="fInv" aria-label="投資"><option value="">投資不限</option><option value="是">有投資</option><option value="否">未投資</option></select>
+          <select id="fInc" aria-label="所得高低" title="依個人所得五等分位篩選；「有餘裕」= 最高所得組且預備金 ≥ 6 個月"><option value="">所得不限</option><option value="最高所得組">所得：最高 20%</option><option value="次高所得組">所得：次高 20%</option><option value="中間所得組">所得：中間 20%</option><option value="次低所得組">所得：次低 20%</option><option value="最低所得組">所得：最低 20%</option><option value="rich">有餘裕（最高 20% 且預備金 ≥ 6 個月）</option></select>
           <div class="filter-act">
             <button class="btn" id="drawBtn" type="button" style="padding:8px 20px">隨機抽一位</button>
             <span class="muted small num" id="drawN"></span>
@@ -1997,6 +2010,8 @@ $('srcList').innerHTML=SRC.map(function(x,i){
 var QN=['最低所得組','次低所得組','中間所得組','次高所得組','最高所得組'];
 var incSorted=CD.rows.map(function(r){return r[CI['年收入_元']]}).sort(function(a,b){return a-b});
 function V(r,k){return r[CI[k]]}
+// 有餘裕：所得最高 20%（最高所得組）且預備金 ≥ 6 個月，付得起其他商品、適合理專維繫
+function isRich(r){return V(r,'所得五等分位')==='最高所得組'&&+V(r,'預備金月數')>=6}
 function fmtN(n){return Number(n||0).toLocaleString('en-US')}
 function eduLabel(r){var e=V(r,'教育程度'),st=V(r,'就業狀態');if(st==='學生')return e+'（在學）';return e==='研究所'?'研究所（碩博士）':e}
 function incNote(r){var st=V(r,'就業狀態');return st==='就業'?(V(r,'工時')==='部分工時'?'部分工時薪資＋其他收入':'薪資＋其他收入'):st==='退休'?'年金與移轉收入（無薪資）':st==='學生'?'打工與家庭支援':'家庭與政府移轉'}
@@ -2007,11 +2022,12 @@ function famLabel(t){return t==='其他'?'其他型態':t==='核心'?'核心家�
  $('fInd').innerHTML='<option value="">行業大類不限（18 類）</option>'+list.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('');
 })();
 function filtered(){
- var s=$('fSex').value,a=$('fAge').value,st=$('fSt').value,cls=$('fCls').value,ind=$('fInd').value,bd=$('fBurden').value,inv=$('fInv').value;
+ var s=$('fSex').value,a=$('fAge').value,st=$('fSt').value,cls=$('fCls').value,ind=$('fInd').value,bd=$('fBurden').value,inv=$('fInv').value,inc=$('fInc').value;
  return CD.rows.filter(function(r){
   if(s&&V(r,'性別')!==s)return false; if(st&&V(r,'就業狀態')!==st)return false;
   if(cls&&V(r,'從業身分')!==cls)return false; if(ind&&V(r,'行業')!==ind)return false;
   if(bd&&V(r,'家庭負擔')!==bd)return false; if(inv&&V(r,'有投資')!==inv)return false;
+  if(inc==='rich'){if(!isRich(r))return false}else if(inc&&V(r,'所得五等分位')!==inc)return false;
   if(a){var lh=a.split('-').map(Number),g=V(r,'年齡');if(g<lh[0]||g>lh[1])return false}
   return true;
  });
@@ -2034,7 +2050,7 @@ function renderDraw(){
   ?'將帶入此虛擬客戶的預備金、家庭負擔、風險承受度與月扣 '+fmtN(V(r,'定期定額月額_元'))+' 元。'
   :'此抽樣客戶尚未開立定期定額；進入模擬時將先以每月 NT$ 3,000 試跑。';
  $('dCard').innerHTML=
-  '<div class="dhead"><div class="av" style="width:38px;height:38px;font-size:14px;background:'+(SEGCOL[seg]||'#64748B')+'">'+V(r,'性別')+'</div><div><b style="font-size:16.5px">'+V(r,'客戶編號')+'｜'+V(r,'縣市')+' '+V(r,'年齡')+' 歲'+V(r,'性別')+'性</b><div class="muted small">'+job+'｜客群：'+seg+'</div></div></div>'
+  '<div class="dhead"><div class="av" style="width:38px;height:38px;font-size:14px;background:'+(SEGCOL[seg]||'#64748B')+'">'+V(r,'性別')+'</div><div><b style="font-size:16.5px">'+V(r,'客戶編號')+'｜'+V(r,'縣市')+' '+V(r,'年齡')+' 歲'+V(r,'性別')+'性</b>'+(isRich(r)?'<span class="rich-tag" title="所得最高 20%（最高所得組）且預備金 ≥ 6 個月，適合理專維繫、介紹其他商品">有餘裕</span>':'')+'<div class="muted small">'+job+'｜客群：'+seg+'</div></div></div>'
   +'<div class="dgrid">'
    +'<div class="dgrp"><h4>基本資料與家庭結構</h4>'
     +row('縣市與年齡',V(r,'縣市')+'｜'+V(r,'性別')+' '+V(r,'年齡')+' 歲','pop')
@@ -2070,7 +2086,7 @@ function hlSrc(k){
  else t.scrollIntoView({block:'center',behavior:'smooth'});
 }
 $('drawBtn').onclick=function(){selField=null;hlSrc('');drawOne()};
-['fSex','fAge','fSt','fCls','fInd','fBurden','fInv'].forEach(function(id){$(id).onchange=drawOne});
+['fSex','fAge','fSt','fCls','fInd','fBurden','fInv','fInc'].forEach(function(id){$(id).onchange=drawOne});
 $('toSim').onclick=function(){
  var r=curDraw; if(!r)return;
  var job=V(r,'就業狀態')==='就業'?V(r,'行業'):V(r,'就業狀態');
@@ -2128,7 +2144,7 @@ document.addEventListener('keydown',function(e){
 function setClean(on){
  document.body.classList.toggle('clean',on);
  $('cleanBtn').classList.toggle('on',on);
- $('cleanBtn').textContent=on?'重點模式中（切回完整）':'重點簡報模式';
+ $('cleanTxt').textContent=on?'退出重點模式':'重點簡報模式';$('cleanBtn').setAttribute('aria-pressed',on?'true':'false');
  store('labClean',on?'1':'0');
 }
 $('cleanBtn').onclick=function(){setClean(!document.body.classList.contains('clean'))};
